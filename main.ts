@@ -21,6 +21,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+export const PYRE_LEDGER_TITLE = 'PYRE LEDGER';
+export const PYRE_LEDGER_BUILD = 'ledger-ember-1.0';
+export const pyreLedgerBanner = (): string => `${PYRE_LEDGER_TITLE} ${PYRE_LEDGER_BUILD} dossier packer ready`;
+console.log(pyreLedgerBanner());
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
